@@ -1,25 +1,23 @@
-//your code here!
-const list = document.getElementById("list");
-let itemCount = 0;
-
-// Function to add list items
-function addItems(num) {
-  for (let i = 0; i < num; i++) {
-    itemCount++;
-    const li = document.createElement("li");
-    li.textContent = `List Item ${itemCount}`;
-    list.appendChild(li);
-  }
+body {
+  font-family: Arial, sans-serif;
+  margin: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-// Load initial 10 items
-addItems(10);
+ul {
+  width: 300px;
+  max-height: 300px;
+  overflow-y: scroll;
+  border: 2px solid #333;
+  padding: 10px;
+  list-style-type: none;
+}
 
-// Detect scroll to bottom
-window.addEventListener("scroll", () => {
-  // If the user has reached the bottom
-  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 2) {
-    addItems(2); // Add 2 more
-  }
-});
-
+li {
+  padding: 10px;
+  background-color: #f2f2f2;
+  border: 1px solid #ccc;
+  margin: 5px 0;
+}
