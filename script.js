@@ -1,23 +1,26 @@
-body {
-  font-family: Arial, sans-serif;
-  margin: 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+// Select the scrolling container
+const list = document.getElementById("infi-list");
+
+// Counter for items
+let count = 1;
+
+// Function to add items to the list
+function addItems(num) {
+  for (let i = 0; i < num; i++) {
+    const item = document.createElement("div");
+    item.className = "item";
+    item.textContent = "Item " + count;
+    list.appendChild(item);
+    count++;
+  }
 }
 
-ul {
-  width: 300px;
-  max-height: 300px;
-  overflow-y: scroll;
-  border: 2px solid #333;
-  padding: 10px;
-  list-style-type: none;
-}
+// Initially load 10 items
+addItems(10);
 
-li {
-  padding: 10px;
-  background-color: #f2f2f2;
-  border: 1px solid #ccc;
-  margin: 5px 0;
-}
+// Detect when the user scrolls to the bottom
+list.addEventListener("scroll", function () {
+  if (list.scrollTop + list.clientHeight >= list.scrollHeight) {
+    addItems(2);
+  }
+});
